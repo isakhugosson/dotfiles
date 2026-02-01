@@ -1,0 +1,17 @@
+# caches / state
+.config/nvim/.git/
+.config/nvim/lazy-lock.json
+.local/share/**
+.local/state/**
+.cache/**
+
+# ssh & gpg
+.ssh/**
+.gnupg/**
+
+# tokens / env / secrets
+**/*.env
+**/*token*
+**/*secret*
+**/*apikey*
+**/*api_key*

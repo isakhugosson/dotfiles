@@ -1,0 +1,175 @@
+/* =========================================================
+   Waybar – Gruvbox Dark + Green Accent (clean/pills)
+   ========================================================= */
+
+/* ---- Palette (Gruvbox-ish) ---- */
+@define-color bg0    #282828;
+@define-color bg1    #3c3836;
+@define-color bg2    #504945;
+@define-color fg0    #ebdbb2;
+@define-color fg1    #d5c4a1;
+
+@define-color green  #b8bb26; /* accent */
+@define-color aqua   #8ec07c; /* softer accent */
+@define-color yellow #fabd2f;
+@define-color red    #fb4934;
+
+/* ---- Global ---- */
+* {
+  border: none;
+  min-height: 0;
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono",
+               "Font Awesome 6 Free", "Font Awesome 5 Free",
+               Roboto, Arial, sans-serif;
+  font-size: 13px;
+  color: @fg0;
+}
+
+window#waybar {
+  background: rgba(0, 0, 0, 0); /* transparent bar background */
+}
+
+/* ---- Groups (left/center/right containers) ---- */
+.modules-left,
+.modules-center,
+.modules-right {
+  background-color: rgba(40, 40, 40, 0.88); /* bg0 with alpha */
+  margin: 4px 8px;
+  padding: 3px 8px;
+  border-radius: 14px;
+}
+
+/* Slightly different center for depth */
+.modules-center {
+  background-color: rgba(60, 56, 54, 0.88); /* bg1 */
+}
+
+/* ---- Base module spacing ---- */
+#workspaces,
+#mode,
+#clock,
+#idle_inhibitor,
+#tray,
+#pulseaudio,
+#network,
+#custom-power,
+#custom-scratchpad-indicator {
+  padding: 0 10px;
+}
+
+/* ---- Workspaces (pretty pills) ---- */
+#workspaces {
+  padding: 0 4px;
+}
+
+#workspaces button {
+  padding: 3px 10px;
+  margin: 0 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(235, 219, 178, 0.90);
+  transition: all 120ms ease;
+}
+
+#workspaces button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#workspaces button.focused {
+  background: rgba(142, 192, 124, 0.85); /* green */
+  color: #1d2021; /* dark text */
+  font-weight: 700;
+}
+
+#workspaces button.urgent {
+  background: rgba(251, 73, 52, 0.85);
+  color: #1d2021;
+  font-weight: 700;
+}
+
+/* ---- Mode indicator ---- */
+#mode {
+  color: @yellow;
+  font-weight: 700;
+}
+
+/* ---- Scratchpad indicator (if your script returns text) ---- */
+#custom-scratchpad-indicator {
+  background: rgba(80, 73, 69, 0.55); /* bg2 */
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+/* ---- Clock ---- */
+#clock {
+  background: rgba(80, 73, 69, 0.45);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+/* ---- Idle inhibitor ---- */
+#idle_inhibitor {
+  border-radius: 10px;
+  padding: 0 10px;
+}
+
+#idle_inhibitor.activated {
+  color: @green;
+}
+
+/* ---- Tray ---- */
+#tray {
+  padding: 0 8px;
+}
+
+#tray > .passive {
+  opacity: 0.6;
+}
+#tray > .needs-attention {
+  background: rgba(251, 73, 52, 0.35);
+  border-radius: 8px;
+}
+
+/* ---- Audio ---- */
+#pulseaudio {
+  background: rgba(80, 73, 69, 0.45);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+#pulseaudio.muted {
+  color: @red;
+  background: rgba(251, 73, 52, 0.18);
+}
+
+/* ---- Network (if you enable it) ---- */
+#network {
+  background: rgba(80, 73, 69, 0.45);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+
+/* ---- Power button (small, not “hanging outside”) ---- */
+#custom-power {
+  background: rgba(142, 192, 124, 0.85);
+  color: #1d2021;
+  border-radius: 999px;
+  padding: 0 12px;
+  margin: 0 2px;
+  font-weight: 800;
+}
+
+#custom-power:hover {
+  background: rgba(184, 187, 38, 0.70);
+}
+
+/* ---- Tooltips ---- */
+tooltip {
+  background: rgba(40, 40, 40, 0.95);
+  border: 1px solid rgba(235, 219, 178, 0.12);
+  border-radius: 12px;
+}
+tooltip label {
+  color: @fg0;
+  padding: 6px 8px;
+}
